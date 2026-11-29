@@ -15,34 +15,34 @@ export function PendingMural({ userId, items, groups, eras, loading, failed }: {
   const relevant = groups.filter((g) => items.some((i) => !i.paid && i.group_id === g.id));
 
   return (
-    <section aria-labelledby="pending-title" className="mt-6 rounded-lg bg-primary p-3 text-primary-foreground sm:p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="pending-title" className="flex items-center gap-2 font-display text-lg font-semibold">
-          <CalendarClock className="size-4" /> Mural de pendências
+    <section aria-labelledby="pending-title" className="mt-5 rounded-lg border-t-2 border-primary bg-card px-3 py-3 shadow-sm sm:px-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
+        <h2 id="pending-title" className="flex items-center gap-2 font-display text-base font-semibold text-primary">
+          <CalendarClock className="size-4 shrink-0 text-primary" /> Mural de pendências
         </h2>
-        <span className="text-[11px] text-primary-foreground/80">
-          {all.length} pendentes · <strong className="text-primary-foreground">{formatBRL(all.reduce((n, i) => n + pendingCost(i.amount, i.item_paid, parseStages(i.stages)), 0))}</strong>
-        </span>
+        <p className="text-xs text-muted-foreground">
+          {all.length} pendentes · <strong className="text-primary">{formatBRL(all.reduce((n, i) => n + pendingCost(i.amount, i.item_paid, parseStages(i.stages)), 0))}</strong>
+        </p>
       </div>
-      <div className="my-3 flex flex-wrap gap-1.5" aria-label="Filtrar pendências por grupo">
-        <Button size="sm" variant={groupId === null ? "secondary" : "ghost"} className={groupId === null ? "h-7 text-xs" : "h-7 text-xs text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"} aria-pressed={groupId === null} onClick={() => { setGroupId(null); setExpanded(false); }}>Todos</Button>
+      <div className="my-2 flex flex-wrap gap-1.5" aria-label="Filtrar pendências por grupo">
+        <Button size="sm" variant={groupId === null ? "default" : "outline"} className="h-7 text-xs" aria-pressed={groupId === null} onClick={() => { setGroupId(null); setExpanded(false); }}>Todos</Button>
         {relevant.map((g) => (
-          <Button size="sm" key={g.id} variant={groupId === g.id ? "secondary" : "ghost"} className={groupId === g.id ? "h-7 text-xs" : "h-7 text-xs text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"} aria-pressed={groupId === g.id} onClick={() => { setGroupId(g.id); setExpanded(false); }}>{g.name}</Button>
+          <Button size="sm" key={g.id} variant={groupId === g.id ? "default" : "outline"} className="h-7 text-xs" aria-pressed={groupId === g.id} onClick={() => { setGroupId(g.id); setExpanded(false); }}>{g.name}</Button>
         ))}
       </div>
       {loading ? (
-        <p className="py-4 text-xs text-primary-foreground/80">Carregando pendências…</p>
+        <p className="py-3 text-xs text-muted-foreground">Carregando pendências…</p>
       ) : failed ? (
-        <p role="alert" className="py-4 text-xs text-primary-foreground">Não foi possível carregar as pendências.</p>
+        <p role="alert" className="py-3 text-xs text-destructive">Não foi possível carregar as pendências.</p>
       ) : visible.length ? (
-        <div className="rounded-md bg-card px-3 text-sm text-card-foreground [&_article]:py-3 [&_h4]:text-sm">
+        <div className="text-sm [&_article]:py-2.5 [&_h4]:text-sm">
           {visible.map((item) => <CollectionItem key={item.id} item={item} userId={userId} eraName={eras.find((e) => e.id === item.era_id)?.name ?? "Sem álbum / evento / kit"} />)}
         </div>
       ) : (
-        <p className="py-4 text-xs text-primary-foreground/80">Nenhum pagamento pendente! O bolso descansa até o próximo frete surpresa (ou taxa da receita).</p>
+        <p className="py-3 text-xs text-muted-foreground">Nenhum pagamento pendente! O bolso descansa até o próximo frete surpresa (ou taxa da receita).</p>
       )}
       {all.length > 5 && (
-        <Button variant="secondary" size="sm" className="mt-3 w-full text-xs" onClick={() => setExpanded(!expanded)}>
+        <Button variant="outline" size="sm" className="mt-2 w-full text-xs" onClick={() => setExpanded(!expanded)}>
           {expanded ? <ChevronUp /> : <ChevronDown />}{expanded ? "Mostrar só 5" : `Ver todos (${all.length})`}
         </Button>
       )}
