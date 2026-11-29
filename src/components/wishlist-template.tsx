@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Trash2, X, ZoomIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useMediaUrl } from "@/lib/media";
 import { supabase } from "@/integrations/supabase/client";
-import { WISH_STATUSES, markerPosition, wishProgress, type WishStatus } from "@/lib/wishlist-pins";
+import { WISH_STATUSES, isDoubleTap, markerPosition, wishProgress, type WishStatus } from "@/lib/wishlist-pins";
 import type { Tables } from "@/integrations/supabase/types";
 
 type Pin = Tables<"wishlist_pins">;
@@ -22,6 +22,7 @@ export function WishlistTemplate({ userId, wish }: { userId: string; wish: Table
   const [newStatus, setNewStatus] = useState<WishStatus>("WTB");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [zoom, setZoom] = useState(100);
+  const lastTap = useRef<{ id: string; at: number } | null>(null);
   const pins = useQuery({
     queryKey: ["wishlist-pins", userId, wish.id],
     queryFn: async () => {
@@ -75,6 +76,19 @@ export function WishlistTemplate({ userId, wish }: { userId: string; wish: Table
     if (!change.isPending && pins.isSuccess) change.mutate({ kind: "add", x, y, status: newStatus });
   }
 
+  /** Um toque abre o editor do marcador; dois toques seguidos no mesmo marcador o excluem. */
+  function tapPin(id: string) {
+    const tap = { id, at: Date.now() };
+    const prev = lastTap.current;
+    lastTap.current = tap;
+    if (isDoubleTap(prev, tap)) {
+      lastTap.current = null;
+      if (!change.isPending) change.mutate({ kind: "delete", id });
+      return;
+    }
+    setSelectedId(id);
+  }
+
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
@@ -107,7 +121,7 @@ export function WishlistTemplate({ userId, wish }: { userId: string; wish: Table
           <span className="w-10">{zoom}%</span>
         </label>
       </div>
-      <p className="text-xs text-muted-foreground">Toque diretamente no photocard para adicionar um marcador.</p>
+      <p className="text-xs text-muted-foreground">Toque diretamente no photocard para adicionar um marcador. Toque duas vezes em um marcador para excluí-lo.</p>
       <div className="flex flex-wrap gap-2" aria-label="Filtrar marcadores">
         {(["Todos", ...WISH_STATUSES] as const).map((s) => (
           <Button key={s} size="sm" variant={filter === s ? "default" : "outline"} aria-pressed={filter === s} onClick={() => setFilter(s)}>
@@ -145,6 +159,7 @@ export function WishlistTemplate({ userId, wish }: { userId: string; wish: Table
               className="block h-auto w-full cursor-crosshair touch-manipulation"
               onClick={(e) => {
                 const pos = markerPosition(e.clientX, e.clientY, e.currentTarget.getBoundingClientRect());
+                lastTap.current = null;
                 setSelectedId(null);
                 addAt(pos.x, pos.y);
               }}
@@ -154,10 +169,10 @@ export function WishlistTemplate({ userId, wish }: { userId: string; wish: Table
               <Button
                 key={pin.id}
                 size="icon"
-                aria-label={`Marcador ${index + 1}: ${pin.status}`}
+                aria-label={`Marcador ${index + 1}: ${pin.status}. Toque duas vezes para excluir.`}
                 aria-pressed={selectedId === pin.id}
                 disabled={change.isPending}
-                onClick={() => setSelectedId(pin.id)}
+                onClick={() => tapPin(pin.id)}
                 className={`absolute size-7 -translate-x-1/2 -translate-y-1/2 touch-manipulation rounded-full border-2 border-card text-[9px] shadow-sm ${tones[pin.status] ?? ""} ${selectedId === pin.id ? "ring-2 ring-primary ring-offset-2" : ""}`}
                 style={{ left: `${pin.x * 100}%`, top: `${pin.y * 100}%` }}
               >
