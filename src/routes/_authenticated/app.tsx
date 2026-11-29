@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ArrowRight, FolderHeart, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CollectionForm } from "@/components/collection-form";
+import { CoverImage } from "@/components/group-cover";
 import { useCollection } from "@/lib/collection";
 import { dueLabel, formatBRL } from "@/lib/parse-expense";
 import { PendingMural } from "@/components/pending-mural";
@@ -64,12 +65,12 @@ function Dashboard() {
   return (
     <div className="min-h-screen bg-background">
       <main className="mx-auto max-w-5xl px-4 pb-28 pt-8 sm:px-8 sm:pt-12">
-        <header className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-7">
+        <header className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-5">
           <div>
             <p className="mb-2 text-xs font-semibold uppercase text-muted-foreground">
               Sua coleção · suas contas
             </p>
-            <h1 className="font-display text-4xl font-semibold text-primary sm:text-5xl">
+            <h1 className="font-display text-3xl font-semibold text-primary sm:text-4xl">
               sasa collector
             </h1>
             <p className="mt-2 text-sm text-muted-foreground">
@@ -79,9 +80,9 @@ function Dashboard() {
           <Button onClick={() => setAdding(true)}><Plus /> Novo item</Button>
         </header>
 
-        <section className="pt-8" aria-label="Resumo financeiro">
-          <div className="mb-4 flex items-baseline justify-between">
-            <h2 className="font-display text-2xl font-semibold">Visão geral</h2>
+        <section className="pt-5" aria-label="Resumo financeiro">
+          <div className="mb-3 flex items-baseline justify-between">
+            <h2 className="font-display text-xl font-semibold">Visão geral</h2>
             <span className="text-xs text-muted-foreground">
               {pending.length} pendente{pending.length === 1 ? "" : "s"}
             </span>
@@ -91,11 +92,11 @@ function Dashboard() {
             {metrics.map((m) => (
               <div
                 key={m.label}
-                className="min-w-0 rounded-md border border-border bg-card p-3 sm:p-4"
+                className="min-w-0 rounded-md border border-border bg-card p-2.5 sm:p-3"
               >
                 <p className="text-xs text-muted-foreground">{m.label}</p>
                 <p
-                  className={`mt-3 break-words font-display text-xl font-semibold sm:text-2xl ${m.tone}`}
+                  className={`mt-2 break-words font-display text-lg font-semibold sm:text-xl ${m.tone}`}
                 >
                   {formatBRL(m.amount)}
                 </p>
@@ -104,8 +105,21 @@ function Dashboard() {
           </div>
         </section>
 
+        <section className="pt-6">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="font-display text-xl font-semibold">Meus grupos</h2>
+            <Button asChild variant="link" size="sm"><Link to="/colecao">Ver coleção <ArrowRight /></Link></Button>
+          </div>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {groupsWithItems.map((g) => (
+              <Link key={g.id} to="/grupo/$slug" params={{ slug: g.slug }} className="overflow-hidden rounded-md border border-border bg-card transition-colors hover:border-primary">
+                {g.cover_url ? <CoverImage path={g.cover_url} className="h-24 w-full" /> : <div className="flex h-24 items-center justify-center bg-secondary"><FolderHeart className="size-7 text-primary" /></div>}
+                <span className="block truncate p-2.5 text-sm font-semibold">{g.name}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
         <PendingMural userId={user.id} items={items} groups={data?.groups ?? []} eras={data?.eras ?? []} loading={query.isLoading} failed={query.isError} />
-        <section className="pt-10"><div className="mb-4 flex items-center justify-between"><h2 className="font-display text-2xl font-semibold">Meus grupos</h2><Button asChild variant="link"><Link to="/colecao">Ver coleção <ArrowRight /></Link></Button></div><div className="flex flex-wrap gap-2">{groupsWithItems.map((g) => <Button key={g.id} asChild variant="outline"><Link to="/grupo/$slug" params={{ slug: g.slug }}><FolderHeart />{g.name}</Link></Button>)}</div></section>
       </main>
 
       {adding && (

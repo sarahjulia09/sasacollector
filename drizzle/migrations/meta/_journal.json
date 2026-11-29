@@ -57,6 +57,13 @@
       "when": 1795836708810,
       "tag": "0007_wishlist_interactive_pins",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795913035961,
+      "tag": "0008_add_profile_nickname",
+      "breakpoints": true
     }
   ]
 }

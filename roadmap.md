@@ -2,5 +2,7 @@
 - [x] Situação automática do transporte no lugar de Ver extrato.
 - [x] Navegação inferior e telas Coleção, Wishlist e Perfil com troca segura de PIN.
 - [x] Wishlist interativa com pins WTB, OTW e HAVE, filtros e progresso.
-- [ ] Validar regras e telas; salvar alterações.
-- [ ] Validar fluxos conectados — criação de conta temporária de teste recusada; falta sessão autorizada.
+- [x] Toque direto nos templates da Wishlist, sem modo de posicionamento.
+- [x] Mural bordô compacto e capas dos grupos novamente visíveis na Home.
+- [x] Apelido exclusivo do Perfil e contagem de quitados apenas em “Em casa”.
+- [x] Validar regras, telas e fluxos conectados com a conta de teste autorizada.

@@ -185,7 +185,6 @@ export function WishlistTab({ userId, groupId }: { userId: string; groupId: stri
       {viewing && (
         <div
           role="dialog" aria-modal="true" aria-label={viewing.title} className="fixed inset-0 z-50 flex flex-col bg-background p-3 sm:p-6"
-          onClick={() => setViewing(null)}
         >
           <div
             className="mb-2 flex items-center justify-between gap-2 text-foreground"
@@ -204,6 +203,7 @@ export function WishlistTab({ userId, groupId }: { userId: string; groupId: stri
               <Button
                 size="sm"
                 variant="secondary"
+                aria-label="Excluir template"
                 onClick={() => window.confirm("Excluir este template?") && remove.mutate(viewing)}
               >
                 <Trash2 />
