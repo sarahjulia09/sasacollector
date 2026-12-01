@@ -1,10 +1,10 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Trash2, X, ZoomIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useMediaUrl } from "@/lib/media";
 import { supabase } from "@/integrations/supabase/client";
-import { WISH_STATUSES, isDoubleTap, markerPosition, wishProgress, type WishStatus } from "@/lib/wishlist-pins";
+import { DOUBLE_TAP_MS, WISH_STATUSES, isDoubleTap, markerPosition, wishProgress, type WishStatus } from "@/lib/wishlist-pins";
 import type { Tables } from "@/integrations/supabase/types";
 
 type Pin = Tables<"wishlist_pins">;
@@ -23,6 +23,10 @@ export function WishlistTemplate({ userId, wish }: { userId: string; wish: Table
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [zoom, setZoom] = useState(100);
   const lastTap = useRef<{ id: string; at: number } | null>(null);
+  const selectionTimer = useRef<number | null>(null);
+  useEffect(() => () => {
+    if (selectionTimer.current !== null) window.clearTimeout(selectionTimer.current);
+  }, []);
   const pins = useQuery({
     queryKey: ["wishlist-pins", userId, wish.id],
     queryFn: async () => {
@@ -78,6 +82,10 @@ export function WishlistTemplate({ userId, wish }: { userId: string; wish: Table
 
   /** Um toque abre o editor do marcador; dois toques seguidos no mesmo marcador o excluem. */
   function tapPin(id: string) {
+    if (selectionTimer.current !== null) {
+      window.clearTimeout(selectionTimer.current);
+      selectionTimer.current = null;
+    }
     const tap = { id, at: Date.now() };
     const prev = lastTap.current;
     lastTap.current = tap;
@@ -86,7 +94,11 @@ export function WishlistTemplate({ userId, wish }: { userId: string; wish: Table
       if (!change.isPending) change.mutate({ kind: "delete", id });
       return;
     }
-    setSelectedId(id);
+    // Espera a janela do segundo toque para o editor não deslocar a imagem entre os toques.
+    selectionTimer.current = window.setTimeout(() => {
+      setSelectedId(id);
+      selectionTimer.current = null;
+    }, DOUBLE_TAP_MS);
   }
 
   return (
@@ -145,7 +157,7 @@ export function WishlistTemplate({ userId, wish }: { userId: string; wish: Table
           {WISH_STATUSES.map((s) => (
             <Button key={s} size="sm" variant={selected.status === s ? "default" : "outline"} disabled={change.isPending} onClick={() => change.mutate({ kind: "update", id: selected.id, status: s })}>{s}</Button>
           ))}
-          <Button size="icon" variant="ghost" disabled={change.isPending} aria-label="Excluir marcador" onClick={() => change.mutate({ kind: "delete", id: selected.id })}><Trash2 /></Button>
+          <Button size="sm" variant="destructive" disabled={change.isPending} aria-label="Excluir marcador" onClick={() => change.mutate({ kind: "delete", id: selected.id })}><Trash2 /> Excluir</Button>
           <Button size="icon" variant="ghost" aria-label="Fechar marcador" onClick={() => setSelectedId(null)}><X /></Button>
         </div>
       )}
@@ -159,6 +171,10 @@ export function WishlistTemplate({ userId, wish }: { userId: string; wish: Table
               className="block h-auto w-full cursor-crosshair touch-manipulation"
               onClick={(e) => {
                 const pos = markerPosition(e.clientX, e.clientY, e.currentTarget.getBoundingClientRect());
+                if (selectionTimer.current !== null) {
+                  window.clearTimeout(selectionTimer.current);
+                  selectionTimer.current = null;
+                }
                 lastTap.current = null;
                 setSelectedId(null);
                 addAt(pos.x, pos.y);
@@ -173,10 +189,12 @@ export function WishlistTemplate({ userId, wish }: { userId: string; wish: Table
                 aria-pressed={selectedId === pin.id}
                 disabled={change.isPending}
                 onClick={() => tapPin(pin.id)}
-                className={`absolute size-7 -translate-x-1/2 -translate-y-1/2 touch-manipulation rounded-full border-2 border-card text-[9px] shadow-sm ${tones[pin.status] ?? ""} ${selectedId === pin.id ? "ring-2 ring-primary ring-offset-2" : ""}`}
+                className="absolute grid size-11 -translate-x-1/2 -translate-y-1/2 touch-manipulation place-items-center rounded-full p-0 hover:bg-transparent"
                 style={{ left: `${pin.x * 100}%`, top: `${pin.y * 100}%` }}
               >
-                {pin.status === "HAVE" ? "✓" : pin.status}
+                <span className={`grid size-7 place-items-center rounded-full border-2 border-card text-[9px] font-semibold shadow-sm ${tones[pin.status] ?? ""} ${selectedId === pin.id ? "ring-2 ring-primary ring-offset-2" : ""}`}>
+                  {pin.status === "HAVE" ? "✓" : pin.status}
+                </span>
               </Button>
             ))}
           </div>

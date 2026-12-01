@@ -370,14 +370,14 @@ function GroupPage() {
                 </p>
               </div>
             </div>
-            <div className="mt-6 flex gap-1 border-b border-border" role="tablist">
+            <div className="mt-6 flex gap-1 overflow-x-auto border-b border-border" role="tablist">
               {(["colecao", "comunidades", "wishlist"] as const).map((t) => (
                 <button
                   key={t}
                   role="tab"
                   aria-selected={tab === t}
                   onClick={() => setTab(t)}
-                  className={`-mb-px border-b-2 px-4 py-2 text-sm font-semibold ${tab === t ? "border-primary text-primary" : "border-transparent text-muted-foreground"}`}
+                  className={`-mb-px shrink-0 border-b-2 px-3 py-2 text-xs font-semibold sm:px-4 sm:text-sm ${tab === t ? "border-primary text-primary" : "border-transparent text-muted-foreground"}`}
                 >
                   {t === "colecao" ? "Coleção & Gastos" : t === "comunidades" ? "Comunidades & CEGs" : "Wishlist"}
                 </button>
@@ -388,15 +388,15 @@ function GroupPage() {
             ) : tab === "comunidades" ? (
               <CommunitiesTab items={groupItems} eras={eras} userId={user.id} />
             ) : categorizedSections.length ? (
-              <div className="space-y-14 pt-8">
-                <div className="-mb-8 flex justify-end gap-3 text-xs font-medium text-primary">
+              <div className="space-y-10 pt-8">
+                <div className="flex flex-wrap justify-end gap-x-4 gap-y-2 text-xs font-medium text-primary">
                   <button type="button" className="hover:underline" onClick={() => setOpenMap(Object.fromEntries(sections.map((x) => [x.id, true])))}>Expandir todas</button>
                   <button type="button" className="hover:underline" onClick={() => setOpenMap(Object.fromEntries(sections.map((x) => [x.id, false])))}>Recolher todas</button>
                 </div>
                 {categorizedSections.map((cat) => (
                   <div key={cat.key} className="space-y-8">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-primary/30 pb-2.5">
-                      <div className="flex items-center gap-2.5">
+                    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b-2 border-primary/30 pb-2.5 sm:flex sm:flex-wrap sm:justify-between">
+                      <div className="flex min-w-0 items-center gap-2.5">
                         <cat.config.icon className="size-5 text-primary" />
                         <div>
                           <h2 className="font-display text-2xl font-bold text-foreground">
@@ -414,30 +414,24 @@ function GroupPage() {
                     <div className="space-y-3 pl-1 sm:pl-2">
                       {cat.sections.map((section) => (
                         <section key={section.id} className="rounded-md border border-border bg-card px-3 sm:px-4">
-                          <div className="flex flex-wrap items-center justify-between gap-2 py-2.5">
-                            <button
-                              type="button"
-                              aria-expanded={isOpen(section)}
-                              onClick={() => setOpenMap((m) => ({ ...m, [section.id]: !isOpen(section) }))}
-                              className="flex min-w-0 flex-1 items-center gap-2 text-left"
-                            >
-                              <ChevronDown className={`size-4 shrink-0 text-primary transition-transform ${isOpen(section) ? "rotate-180" : ""}`} />
-                              <h3 className="min-w-0 break-words font-display text-xl font-semibold text-foreground">
-                                {section.name}
-                              </h3>
-                              {pendingCount(section) > 0 && (
-                                <span className="shrink-0 rounded-full bg-warning/25 px-2 py-0.5 text-[11px] font-semibold text-warning-foreground">
-                                  {pendingCount(section)} a pagar
-                                </span>
-                              )}
-                            </button>
-                            <div className="flex items-center gap-2">
-                              <p className="text-sm text-muted-foreground">
-                                {section.items.length} pcs / itens <span aria-hidden>·</span>{" "}
-                                <strong className="text-foreground">
-                                  {formatBRL(section.items.reduce((n, i) => n + totalCost(i.amount, parseStages(i.stages)), 0))}
-                                </strong>
-                              </p>
+                          <div className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+                            <div className="flex min-w-0 items-center gap-1 sm:flex-1">
+                              <button
+                                type="button"
+                                aria-expanded={isOpen(section)}
+                                onClick={() => setOpenMap((m) => ({ ...m, [section.id]: !isOpen(section) }))}
+                                className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 text-left"
+                              >
+                                <ChevronDown className={`size-4 shrink-0 text-primary transition-transform ${isOpen(section) ? "rotate-180" : ""}`} />
+                                <h3 className="min-w-0 flex-1 basis-40 break-words font-display text-lg font-semibold leading-tight text-foreground sm:text-xl">
+                                  {section.name}
+                                </h3>
+                                {pendingCount(section) > 0 && (
+                                  <span className="shrink-0 rounded-full bg-warning/25 px-2 py-0.5 text-[11px] font-semibold text-warning-foreground">
+                                    {pendingCount(section)} a pagar
+                                  </span>
+                                )}
+                              </button>
                               {section.id !== "other" && (
                                 <Button
                                   type="button"
@@ -459,6 +453,12 @@ function GroupPage() {
                                 </Button>
                               )}
                             </div>
+                            <p className="pl-6 text-xs text-muted-foreground sm:shrink-0 sm:pl-0 sm:text-sm">
+                              {section.items.length} pcs / itens <span aria-hidden>·</span>{" "}
+                              <strong className="text-foreground">
+                                {formatBRL(section.items.reduce((n, i) => n + totalCost(i.amount, parseStages(i.stages)), 0))}
+                              </strong>
+                            </p>
                           </div>
                           {isOpen(section) && (
                             <div className="border-t border-border">

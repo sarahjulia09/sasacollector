@@ -10,8 +10,9 @@ import { allPaid, nextPaymentDate, pendingPayments, parseStages, STAGE_LABELS, t
 import { transportStatus } from "@/lib/transport-status";
 import { joinOrigin, splitOrigin } from "@/lib/communities";
 import { dueLabel, formatBRL, formatDateParts } from "@/lib/parse-expense";
+import { paymentUrgency } from "@/lib/pending-items";
 
-export function CollectionItem({ item, userId, eraName }: { item: Item; userId: string; eraName?: string }) {
+export function CollectionItem({ item, userId, eraName, highlightUrgency = false }: { item: Item; userId: string; eraName?: string; highlightUrgency?: boolean }) {
   const client = useQueryClient();
   const stages = parseStages(item.stages);
   const [editing, setEditing] = useState(false);
@@ -69,8 +70,14 @@ export function CollectionItem({ item, userId, eraName }: { item: Item; userId: 
   const dueDate = item.paid ? item.due_date : nextPaymentDate(item);
   const due = dueLabel(dueDate);
   const date = formatDateParts(dueDate);
+  const urgency = highlightUrgency ? paymentUrgency(item) : "later";
+  const articleClass = urgency === "overdue"
+    ? "my-2 rounded-md border border-destructive/50 bg-destructive/10 px-3 py-3 first:mt-0 last:mb-0"
+    : urgency === "soon"
+      ? "my-2 rounded-md border border-warning/60 bg-warning/15 px-3 py-3 first:mt-0 last:mb-0"
+      : "border-b border-border py-4 last:border-b-0";
   return (
-    <article className="border-b border-border py-4 last:border-b-0">
+    <article className={articleClass}>
       {zoomed && scan.data && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/70 p-4"

@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { DOUBLE_TAP_MS, isDoubleTap, wishProgress } from "./wishlist-pins";
+import { isDoubleTap, wishProgress } from "./wishlist-pins";
 
 describe("isDoubleTap", () => {
   it("reconhece dois toques seguidos no mesmo marcador", () => {
-    expect(isDoubleTap({ id: "a", at: 1000 }, { id: "a", at: 1000 + DOUBLE_TAP_MS - 1 })).toBe(true);
+    expect(isDoubleTap({ id: "a", at: 1000 }, { id: "a", at: 1549 })).toBe(true);
   });
 
   it("não exclui quando o segundo toque passa da janela de tempo", () => {
-    expect(isDoubleTap({ id: "a", at: 1000 }, { id: "a", at: 1000 + DOUBLE_TAP_MS })).toBe(false);
+    expect(isDoubleTap({ id: "a", at: 1000 }, { id: "a", at: 1550 })).toBe(false);
   });
 
   it("não exclui quando o segundo toque é em outro marcador", () => {

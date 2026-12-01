@@ -1,4 +1,5 @@
 import { nextPaymentDate } from "./payment-stages";
+import { daysUntil } from "./parse-expense";
 
 type DueItem = { paid: boolean; due_date: string | null; amount?: number; item_paid?: boolean; stages?: unknown };
 
@@ -16,6 +17,18 @@ export function pendingFirst(a: DueItem, b: DueItem) {
   if (da) return -1;
   if (db) return 1;
   return 0;
+}
+
+export type PaymentUrgency = "overdue" | "soon" | "later";
+
+/** Destaque visual do mural: atrasados e prazos nos próximos dois dias. */
+export function paymentUrgency(item: DueItem, today = new Date()): PaymentUrgency {
+  if (item.paid) return "later";
+  const date = deadline(item);
+  if (!date) return "later";
+  const days = daysUntil(date, today);
+  if (days < 0) return "overdue";
+  return days <= 2 ? "soon" : "later";
 }
 
 export function pendingItemsByDueDate<T extends DueItem>(items: readonly T[]): T[] {

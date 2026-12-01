@@ -6,3 +6,6 @@
 - [x] Mural bordô compacto e capas dos grupos novamente visíveis na Home.
 - [x] Apelido exclusivo do Perfil e contagem de quitados apenas em “Em casa”.
 - [x] Validar regras, telas e fluxos conectados com a conta de teste autorizada.
+- [x] Corrigir cabeçalhos e controles dos binders em telas estreitas.
+- [x] Destacar por cor pendências atrasadas ou com prazo de até dois dias, sem texto extra.
+- [x] Facilitar a exclusão por dois toques na Wishlist com janela de 550 ms e alvo maior.

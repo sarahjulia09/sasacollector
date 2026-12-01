@@ -36,7 +36,7 @@ export function PendingMural({ userId, items, groups, eras, loading, failed }: {
         <p role="alert" className="py-3 text-xs text-destructive">Não foi possível carregar as pendências.</p>
       ) : visible.length ? (
         <div className="text-sm [&_article]:py-2.5 [&_h4]:text-sm">
-          {visible.map((item) => <CollectionItem key={item.id} item={item} userId={userId} eraName={eras.find((e) => e.id === item.era_id)?.name ?? "Sem álbum / evento / kit"} />)}
+          {visible.map((item) => <CollectionItem key={item.id} item={item} userId={userId} eraName={eras.find((e) => e.id === item.era_id)?.name ?? "Sem álbum / evento / kit"} highlightUrgency />)}
         </div>
       ) : (
         <p className="py-3 text-xs text-muted-foreground">Nenhum pagamento pendente! O bolso descansa até o próximo frete surpresa (ou taxa da receita).</p>

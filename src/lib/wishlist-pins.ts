@@ -9,7 +9,7 @@ export function wishProgress(pins: readonly { status: string }[]) {
   return { have, total: pins.length, percent: pins.length ? Math.round(have / pins.length * 100) : 0 };
 }
 /** Janela de tempo em que dois toques seguidos no mesmo marcador significam "excluir". */
-export const DOUBLE_TAP_MS = 350;
+export const DOUBLE_TAP_MS = 550;
 export function isDoubleTap(prev: { id: string; at: number } | null, next: { id: string; at: number }) {
   return !!prev && prev.id === next.id && next.at - prev.at < DOUBLE_TAP_MS;
 }
