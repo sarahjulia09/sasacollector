@@ -9,3 +9,5 @@
 - [x] Corrigir cabeçalhos e controles dos binders em telas estreitas.
 - [x] Destacar por cor pendências atrasadas ou com prazo de até dois dias, sem texto extra.
 - [x] Facilitar a exclusão por dois toques na Wishlist com janela de 550 ms e alvo maior.
+- [x] Deixar as bolinhas da Wishlist inteiramente na cor do status, sem margem bordô.
+- [x] Adicionar ENHYPEN aos grupos sugeridos com discografia, versões, eventos e kits.

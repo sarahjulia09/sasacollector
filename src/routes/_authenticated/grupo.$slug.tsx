@@ -16,9 +16,11 @@ import { CommunitiesTab } from "@/components/communities-tab";
 import { WishlistTab } from "@/components/wishlist-tab";
 import { pendingFirst } from "@/lib/pending-items";
 import { pendingCost, parseStages, totalCost } from "@/lib/payment-stages";
+import { enhypenCategory, ENHYPEN_RELEASE_DATES } from "@/lib/enhypen-presets";
 
 /** Datas de lançamento conhecidas de álbuns e eventos oficiais */
 const EVENT_DATES: Record<string, string> = {
+  ...ENHYPEN_RELEASE_DATES,
   // Stray Kids — Discografia
   "SUIATSU": "2026-11-01",
   "THIS & THAT": "2026-08-07",
@@ -134,7 +136,9 @@ function getEventDate(name: string): string {
 }
 
 /** Classifica a era em um dos 4 blocos */
-function getEraCategory(name: string): EraCategoryKey {
+function getEraCategory(name: string, groupSlug: string): EraCategoryKey {
+  const presetCategory = groupSlug === "enhypen" ? enhypenCategory(name) : null;
+  if (presetCategory) return presetCategory;
   const n = name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   if (
@@ -278,7 +282,7 @@ function GroupPage() {
   const categoryKeys: EraCategoryKey[] = ["discografia", "kits_sg", "eventos", "outros"];
   const categorizedSections = categoryKeys
     .map((catKey) => {
-      const catSections = sections.filter((s) => getEraCategory(s.name) === catKey);
+      const catSections = sections.filter((s) => getEraCategory(s.name, slug) === catKey);
       return {
         key: catKey,
         config: CATEGORY_CONFIG[catKey],

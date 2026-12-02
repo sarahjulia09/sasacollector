@@ -189,10 +189,10 @@ export function WishlistTemplate({ userId, wish }: { userId: string; wish: Table
                 aria-pressed={selectedId === pin.id}
                 disabled={change.isPending}
                 onClick={() => tapPin(pin.id)}
-                className="absolute grid size-11 -translate-x-1/2 -translate-y-1/2 touch-manipulation place-items-center rounded-full p-0 hover:bg-transparent"
+                className="absolute grid size-11 -translate-x-1/2 -translate-y-1/2 touch-manipulation place-items-center rounded-full bg-transparent p-0 shadow-none hover:bg-transparent active:bg-transparent focus-visible:ring-0 focus-visible:[&>span]:scale-125"
                 style={{ left: `${pin.x * 100}%`, top: `${pin.y * 100}%` }}
               >
-                <span className={`grid size-7 place-items-center rounded-full border-2 border-card text-[9px] font-semibold shadow-sm ${tones[pin.status] ?? ""} ${selectedId === pin.id ? "ring-2 ring-primary ring-offset-2" : ""}`}>
+                <span className={`grid size-7 place-items-center rounded-full text-[9px] font-semibold shadow-sm ${tones[pin.status] ?? ""} ${selectedId === pin.id ? "scale-110" : ""}`}>
                   {pin.status === "HAVE" ? "✓" : pin.status}
                 </span>
               </Button>

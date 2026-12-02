@@ -2,6 +2,15 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { allPaid, parseStages } from "@/lib/payment-stages";
+import {
+  ENHYPEN_ERAS,
+  ENHYPEN_VERSIONS,
+  ENHYPEN_POPUPS,
+  ENHYPEN_FANMEETINGS,
+  ENHYPEN_TOURS,
+  ENHYPEN_SEASONS_GREETINGS,
+  ENHYPEN_MEMBERSHIP_KITS,
+} from "@/lib/enhypen-presets";
 
 export type Group = Tables<"collection_groups">;
 export type Era = Tables<"collection_eras">;
@@ -10,10 +19,12 @@ export type Item = Tables<"expenses">;
 export const DEFAULT_GROUPS = [
   { name: "Stray Kids", slug: "stray-kids" },
   { name: "P1Harmony", slug: "p1harmony" },
+  { name: "ENHYPEN", slug: "enhypen" },
 ] as const;
 
 /** Eras pré-definidas por grupo (chave = slug do grupo), da mais recente para a mais antiga. */
 export const PRESET_ERAS: Record<string, string[]> = {
+  enhypen: ENHYPEN_ERAS,
   "stray-kids": [
     "SUIATSU",
     "THIS & THAT",
@@ -61,6 +72,7 @@ export const PRESET_ERAS: Record<string, string[]> = {
 };
 /** Versões dos álbuns pré-definidas. */
 export const PRESET_VERSIONS: Record<string, Record<string, string[]>> = {
+  enhypen: ENHYPEN_VERSIONS,
   "stray-kids": {
     SUIATSU: ["Limited Ver. A", "Limited Ver. B", "Regular Ver.", "FC Ver.", "Member Solo Ver."],
     "THIS & THAT": [
@@ -131,6 +143,7 @@ export const PRESET_VERSIONS: Record<string, Record<string, string[]>> = {
 
 /** Pop-up stores por grupo, do mais recente para o mais antigo. */
 export const PRESET_POPUPS: Record<string, string[]> = {
+  enhypen: ENHYPEN_POPUPS,
   "stray-kids": [
     "Odd & Fresh",
     "SKZOO EVERYWHERE ALL AROUND THE WORLD",
@@ -147,6 +160,7 @@ export const PRESET_POPUPS: Record<string, string[]> = {
 
 /** Fanmeetings por grupo, do mais recente para o mais antigo. */
 export const PRESET_FANMEETINGS: Record<string, string[]> = {
+  enhypen: ENHYPEN_FANMEETINGS,
   "stray-kids": [
     "STAY in Our Little House",
     "SKZ 5'CLOCK",
@@ -162,11 +176,13 @@ export const PRESET_FANMEETINGS: Record<string, string[]> = {
 
 /** Turnês / concerts por grupo, do mais recente para o mais antigo. */
 export const PRESET_TOURS: Record<string, string[]> = {
+  enhypen: ENHYPEN_TOURS,
   p1harmony: ["P1ustage H : MOST WANTED", "P1ustage H : UTOP1A", "P1ustage H : PEACE"],
 };
 
 /** Seasons Greetings por grupo, da edição mais recente para a mais antiga. */
 export const PRESET_SEASONS_GREETINGS: Record<string, string[]> = {
+  enhypen: ENHYPEN_SEASONS_GREETINGS,
   "stray-kids": [
     "2027 Season's Greetings [Paper Tale]",
     "2027 Season's Greetings [WAVE MAKER]",
@@ -186,6 +202,7 @@ export const PRESET_SEASONS_GREETINGS: Record<string, string[]> = {
 
 /** Kits de membership por grupo. */
 export const PRESET_MEMBERSHIP_KITS: Record<string, string[]> = {
+  enhypen: ENHYPEN_MEMBERSHIP_KITS,
   "stray-kids": [
     "0th Generation (2018–2019)",
     "1st Generation (2019–2021) - STAY 1st Kit",

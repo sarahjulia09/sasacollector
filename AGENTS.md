@@ -26,3 +26,4 @@
 - Derive transport estimates only from active financial stages in a pure helper; do not store a manual shipping status or claim payment confirms physical delivery.
 - Store normalized wishlist marker coordinates and status in owner-scoped rows referencing a private template; RLS checks both marker ownership and template ownership.
 - PIN changes must verify the current credential before updating the password, retain the existing username credential convention, and clear PIN fields after success.
+- Keep the ENHYPEN catalog in a browser-safe data module consumed by the shared collection preset helpers; this keeps form choices and binder categorization consistent without creating user rows automatically.
