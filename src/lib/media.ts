@@ -1,13 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import wolfchanImg from "@/assets/skzoo-wolfchan.png.asset.json";
-import leebitImg from "@/assets/skzoo-leebit.png.asset.json";
-import dwaekkiImg from "@/assets/skzoo-dwaekki.png.asset.json";
-import jiniretImg from "@/assets/skzoo-jiniret.png.asset.json";
-import hanquokkaImg from "@/assets/skzoo-hanquokka.png.asset.json";
-import bbokariImg from "@/assets/skzoo-bbokari.png.asset.json";
-import puppymImg from "@/assets/skzoo-puppym.png.asset.json";
-import foxinyImg from "@/assets/skzoo-foxiny.png.asset.json";
+import wolfchanImg from "@/assets/skzoo-wolfchan-avatar.png.asset.json";
+import leebitImg from "@/assets/skzoo-leebit-avatar.png.asset.json";
+import dwaekkiImg from "@/assets/skzoo-dwaekki-avatar.png.asset.json";
+import jiniretImg from "@/assets/skzoo-jiniret-avatar.png.asset.json";
+import hanquokkaImg from "@/assets/skzoo-hanquokka-avatar.png.asset.json";
+import bbokariImg from "@/assets/skzoo-bbokari-avatar.png.asset.json";
+import puppymImg from "@/assets/skzoo-puppym-avatar.png.asset.json";
+import foxinyImg from "@/assets/skzoo-foxiny-avatar.png.asset.json";
 
 /** Mascotes SKZOO disponíveis como ícone de perfil. Valor salvo: "skzoo:<id>". */
 export const SKZOO = [
