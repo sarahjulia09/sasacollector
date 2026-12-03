@@ -1,10 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
-import { useState } from "react";
-import { ArrowLeft, Plus, Layers3, Trash2, Disc3, Gift, Sparkles, Tag, ChevronDown } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowLeft, Plus, Layers3, Trash2, Disc3, Gift, Sparkles, Tag, ChevronDown, List, Grid3X3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CollectionForm } from "@/components/collection-form";
 import { CollectionItem } from "@/components/collection-item";
+import { CollectionBinder } from "@/components/collection-binder";
 import {
   deleteEraCascade,
   deleteGroupCascade,
@@ -230,6 +231,16 @@ function GroupPage() {
   const [adding, setAdding] = useState(false);
   const [tab, setTab] = useState<"colecao" | "comunidades" | "wishlist">("colecao");
   const [openMap, setOpenMap] = useState<Record<string, boolean>>({});
+  const [view, setView] = useState<"list" | "binder">("list");
+  useEffect(() => {
+    try {
+      setView(localStorage.getItem(`collection-view:${user.id}`) === "binder" ? "binder" : "list");
+    } catch { /* The list remains available when storage is disabled. */ }
+  }, [user.id]);
+  const changeView = (next: "list" | "binder") => {
+    setView(next);
+    try { localStorage.setItem(`collection-view:${user.id}`, next); } catch { /* Session-only preference. */ }
+  };
   const data = query.data;
   const group = data?.groups.find((g) => g.slug === slug);
   const deleteEra = useMutation({
@@ -393,9 +404,15 @@ function GroupPage() {
               <CommunitiesTab items={groupItems} eras={eras} userId={user.id} />
             ) : categorizedSections.length ? (
               <div className="space-y-10 pt-8">
-                <div className="flex flex-wrap justify-end gap-x-4 gap-y-2 text-xs font-medium text-primary">
-                  <button type="button" className="hover:underline" onClick={() => setOpenMap(Object.fromEntries(sections.map((x) => [x.id, true])))}>Expandir todas</button>
-                  <button type="button" className="hover:underline" onClick={() => setOpenMap(Object.fromEntries(sections.map((x) => [x.id, false])))}>Recolher todas</button>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div role="group" aria-label="Visualização da coleção" className="inline-flex gap-1 rounded-md border border-border p-1">
+                    <Button size="sm" variant={view === "list" ? "default" : "ghost"} aria-pressed={view === "list"} onClick={() => changeView("list")}><List /> Lista</Button>
+                    <Button size="sm" variant={view === "binder" ? "default" : "ghost"} aria-pressed={view === "binder"} onClick={() => changeView("binder")}><Grid3X3 /> Fichário</Button>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <Button variant="link" size="sm" className="px-0" onClick={() => setOpenMap(Object.fromEntries(sections.map((x) => [x.id, true])))}>Expandir todas</Button>
+                    <Button variant="link" size="sm" className="px-0" onClick={() => setOpenMap(Object.fromEntries(sections.map((x) => [x.id, false])))}>Recolher todas</Button>
+                  </div>
                 </div>
                 {categorizedSections.map((cat) => (
                   <div key={cat.key} className="space-y-8">
@@ -466,7 +483,9 @@ function GroupPage() {
                           </div>
                           {isOpen(section) && (
                             <div className="border-t border-border">
-                              {section.items.map((i) => (
+                              {view === "binder" ? (
+                                <CollectionBinder items={section.items} userId={user.id} eraName={section.name} />
+                              ) : section.items.map((i) => (
                                 <CollectionItem key={i.id} item={i} userId={user.id} />
                               ))}
                             </div>

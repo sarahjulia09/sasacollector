@@ -11,3 +11,5 @@
 - [x] Facilitar a exclusão por dois toques na Wishlist com janela de 550 ms e alvo maior.
 - [x] Deixar as bolinhas da Wishlist inteiramente na cor do status, sem margem bordô.
 - [x] Adicionar ENHYPEN aos grupos sugeridos com discografia, versões, eventos e kits.
+- [ ] Adicionar modo Lista / Fichário por era, com fotos e acesso aos detalhes dos itens.
+- [ ] Validar o fichário no celular e tablet com a conta de teste.

@@ -27,3 +27,4 @@
 - Store normalized wishlist marker coordinates and status in owner-scoped rows referencing a private template; RLS checks both marker ownership and template ownership.
 - PIN changes must verify the current credential before updating the password, retain the existing username credential convention, and clear PIN fields after success.
 - Keep the ENHYPEN catalog in a browser-safe data module consumed by the shared collection preset helpers; this keeps form choices and binder categorization consistent without creating user rows automatically.
+- Render the per-era binder as nine-pocket sheets using existing private scan URLs and reuse CollectionItem in its details dialog; this preserves ordering, payment rules and editing mutations across both views. Persist the view preference per user only after hydration to avoid SSR mismatches.
