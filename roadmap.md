@@ -11,5 +11,7 @@
 - [x] Facilitar a exclusão por dois toques na Wishlist com janela de 550 ms e alvo maior.
 - [x] Deixar as bolinhas da Wishlist inteiramente na cor do status, sem margem bordô.
 - [x] Adicionar ENHYPEN aos grupos sugeridos com discografia, versões, eventos e kits.
-- [ ] Adicionar modo Lista / Fichário por era, com fotos e acesso aos detalhes dos itens.
-- [ ] Validar o fichário no celular e tablet com a conta de teste.
+- [x] Adicionar modo Lista / Fichário por era, com fotos e acesso aos detalhes dos itens.
+- [x] Transformar o fichário em folhas físicas 2×2, com quatro bolsos e furinhos de argola.
+- [x] Manter o card “A caminho” após o frete final e confirmar “Em casa” pelo botão “Chegou!”.
+- [x] Validar o fichário 2×2 e o recebimento no celular e tablet com a conta de teste.

@@ -22,6 +22,7 @@ export type Database = {
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           group_id: string
@@ -55,6 +56,7 @@ export type Database = {
           slug: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cover_url?: string | null
           created_at?: string
@@ -88,9 +90,11 @@ export type Database = {
           item_type: string | null
           origin: string | null
           paid: boolean
-          stages: Json
+          received_at: string | null
+          stages: NonNullable<Json>
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -105,7 +109,8 @@ export type Database = {
           item_type?: string | null
           origin?: string | null
           paid?: boolean
-          stages?: Json
+          received_at?: string | null
+          stages?: NonNullable<Json>
           user_id?: string | null
         }
         Update: {
@@ -122,7 +127,8 @@ export type Database = {
           item_type?: string | null
           origin?: string | null
           paid?: boolean
-          stages?: Json
+          received_at?: string | null
+          stages?: NonNullable<Json>
           user_id?: string | null
         }
         Relationships: [
@@ -153,6 +159,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           done?: boolean
@@ -191,6 +198,7 @@ export type Database = {
           nickname: string | null
           username: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -217,6 +225,7 @@ export type Database = {
           x: number
           y: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string

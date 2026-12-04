@@ -13,7 +13,7 @@ function BinderPocket({ item, onOpen }: { item: Item; onOpen: () => void }) {
   const scan = useMediaUrl(item.image_path);
   const [imageFailed, setImageFailed] = useState(false);
   const pending = pendingPayments(item).length > 0;
-  const status = transportStatus(item.stages);
+  const status = transportStatus(item.stages, item.received_at);
   const statusColor = pending ? "bg-wish-otw" : status === "Em casa" ? "bg-wish-have" : "bg-muted-foreground";
   const statusLabel = pending ? `${status} · Pagamento pendente` : status;
 
@@ -23,7 +23,7 @@ function BinderPocket({ item, onOpen }: { item: Item; onOpen: () => void }) {
       variant="ghost"
       onClick={onOpen}
       aria-label={`Ver detalhes de ${item.description}`}
-      className="relative aspect-[5/7] h-auto w-full min-w-0 overflow-hidden whitespace-normal rounded-md border border-border bg-background p-1.5 shadow-sm hover:border-primary/60 hover:bg-secondary focus-visible:ring-2"
+      className="relative aspect-[5/7] h-auto w-full min-w-0 overflow-hidden whitespace-normal rounded-sm border border-border bg-background p-2 shadow-sm ring-1 ring-background hover:border-primary/60 hover:bg-secondary focus-visible:ring-2"
     >
       {scan.data && !imageFailed ? (
         <img src={scan.data} alt={item.description} onError={() => setImageFailed(true)} className="h-full w-full rounded-sm object-contain" />
@@ -34,8 +34,18 @@ function BinderPocket({ item, onOpen }: { item: Item; onOpen: () => void }) {
           {item.item_detail && <span className="line-clamp-3 w-full break-words text-[10px] leading-snug text-muted-foreground sm:text-xs">{item.item_detail}</span>}
         </span>
       )}
-      <span title={statusLabel} aria-label={statusLabel} className={`absolute right-2 top-2 size-2.5 rounded-full ring-2 ring-card ${statusColor}`} />
+      <span title={statusLabel} aria-label={statusLabel} className={`absolute right-2 top-2 size-2.5 rounded-full ring-2 ring-background ${statusColor}`} />
     </Button>
+  );
+}
+
+function BinderHoles() {
+  return (
+    <div aria-hidden className="absolute bottom-6 left-2 top-6 flex w-3 flex-col justify-around sm:left-3">
+      {Array.from({ length: 6 }, (_, index) => (
+        <span key={index} className="size-2.5 rounded-full border border-border bg-background shadow-inner" />
+      ))}
+    </div>
   );
 }
 
@@ -46,13 +56,18 @@ export function CollectionBinder({ items, userId, eraName }: { items: Item[]; us
 
   return (
     <>
-      <div className="space-y-6 py-4">
+      <div className="space-y-7 py-5">
         {pages.map((page, pageIndex) => (
           <div key={pageIndex}>
             {pages.length > 1 && <p className="mb-2 text-right text-[11px] text-muted-foreground">Folha {pageIndex + 1} / {pages.length}</p>}
-            <div className="mx-auto grid w-full max-w-xl grid-cols-3 gap-2 sm:gap-3" aria-label={`Fichário de ${eraName}, folha ${pageIndex + 1}`}>
-              {page.map((item) => <BinderPocket key={item.id} item={item} onOpen={() => setSelectedId(item.id)} />)}
-              {Array.from({ length: 9 - page.length }, (_, index) => <div key={`empty-${index}`} aria-hidden className="aspect-[5/7] rounded-md border border-dashed border-border bg-secondary/20" />)}
+            <div className="relative rounded-lg border border-border bg-secondary/35 py-4 pl-8 pr-3 shadow-sm sm:pl-10 sm:pr-5">
+              <BinderHoles />
+              <div className="mx-auto grid w-full max-w-xl grid-cols-2 gap-3 sm:gap-4" aria-label={`Fichário de ${eraName}, folha ${pageIndex + 1}, quatro bolsos`}>
+                {page.map((item) => <BinderPocket key={item.id} item={item} onOpen={() => setSelectedId(item.id)} />)}
+                {Array.from({ length: 4 - page.length }, (_, index) => (
+                  <div key={`empty-${index}`} aria-hidden className="aspect-[5/7] rounded-sm border border-dashed border-primary/20 bg-background/50" />
+                ))}
+              </div>
             </div>
           </div>
         ))}

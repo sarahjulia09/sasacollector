@@ -72,7 +72,7 @@ function ProfilePage() {
   });
 
   const items = collection.data?.items ?? [];
-  const atHome = items.filter((item) => transportStatus(item.stages) === "Em casa").length;
+  const atHome = items.filter((item) => transportStatus(item.stages, item.received_at) === "Em casa").length;
 
   return (
     <main className="mx-auto min-h-screen max-w-lg px-4 pb-28 pt-10 sm:px-8">

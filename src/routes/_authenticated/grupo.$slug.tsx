@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Plus, Layers3, Trash2, Disc3, Gift, Sparkles, Tag, ChevronDown, List, Grid3X3 } from "lucide-react";
+import { ArrowLeft, Plus, Layers3, Trash2, Disc3, Gift, Sparkles, Tag, ChevronDown, List, Grid2X2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CollectionForm } from "@/components/collection-form";
 import { CollectionItem } from "@/components/collection-item";
@@ -407,7 +407,7 @@ function GroupPage() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div role="group" aria-label="Visualização da coleção" className="inline-flex gap-1 rounded-md border border-border p-1">
                     <Button size="sm" variant={view === "list" ? "default" : "ghost"} aria-pressed={view === "list"} onClick={() => changeView("list")}><List /> Lista</Button>
-                    <Button size="sm" variant={view === "binder" ? "default" : "ghost"} aria-pressed={view === "binder"} onClick={() => changeView("binder")}><Grid3X3 /> Fichário</Button>
+                    <Button size="sm" variant={view === "binder" ? "default" : "ghost"} aria-pressed={view === "binder"} onClick={() => changeView("binder")}><Grid2X2 /> Fichário</Button>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Button variant="link" size="sm" className="px-0" onClick={() => setOpenMap(Object.fromEntries(sections.map((x) => [x.id, true])))}>Expandir todas</Button>

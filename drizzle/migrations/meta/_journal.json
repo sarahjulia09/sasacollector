@@ -64,6 +64,13 @@
       "when": 1795913035961,
       "tag": "0008_add_profile_nickname",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796395000753,
+      "tag": "0009_add_expense_receipt_confirmation",
+      "breakpoints": true
     }
   ]
 }

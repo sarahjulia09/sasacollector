@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Check, Clock, Pencil, Sparkles, Trash2, Package, X } from "lucide-react";
+import { Check, Clock, Pencil, Sparkles, Trash2, Package, PackageCheck, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { deleteEraCascade, type Item, useCollection } from "@/lib/collection";
 import { useMediaUrl } from "@/lib/media";
 import { CollectionForm } from "@/components/collection-form";
 import { allPaid, nextPaymentDate, pendingPayments, parseStages, STAGE_LABELS, totalCost, type StageKind } from "@/lib/payment-stages";
-import { transportStatus } from "@/lib/transport-status";
+import { canConfirmReceipt, transportStatus } from "@/lib/transport-status";
 import { joinOrigin, splitOrigin } from "@/lib/communities";
 import { dueLabel, formatBRL, formatDateParts } from "@/lib/parse-expense";
 import { paymentUrgency } from "@/lib/pending-items";
@@ -38,6 +38,17 @@ export function CollectionItem({ item, userId, eraName, highlightUrgency = false
       return client.invalidateQueries({ queryKey: ["collection", userId] });
     },
   });
+  const receive = useMutation({
+    mutationFn: async () => {
+      const { error } = await supabase
+        .from("expenses")
+        .update({ received_at: new Date().toISOString() })
+        .eq("id", item.id)
+        .eq("user_id", userId);
+      if (error) throw error;
+    },
+    onSuccess: () => client.invalidateQueries({ queryKey: ["collection", userId] }),
+  });
   const remove = useMutation({
     mutationFn: async () => {
       const { error: itemError } = await supabase
@@ -65,7 +76,7 @@ export function CollectionItem({ item, userId, eraName, highlightUrgency = false
   });
   const scan = useMediaUrl(item.image_path);
   const [zoomed, setZoomed] = useState(false);
-  const status = transportStatus(item.stages);
+  const status = transportStatus(item.stages, item.received_at);
   const pending = pendingPayments(item);
   const dueDate = item.paid ? item.due_date : nextPaymentDate(item);
   const due = dueLabel(dueDate);
@@ -204,6 +215,19 @@ export function CollectionItem({ item, userId, eraName, highlightUrgency = false
                 <Button type="button" size="sm" variant="link" onClick={() => setShowStages(true)} className="h-7 px-0 text-xs" aria-label={`Situação de ${item.description}: ${status}`}>
                   <Package className="size-3" /> {status}
                 </Button>
+                {canConfirmReceipt(item) && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={receive.isPending}
+                    onClick={() => receive.mutate()}
+                    className="h-7 rounded-full px-3 text-xs"
+                    aria-label={`Confirmar que ${item.description} chegou`}
+                  >
+                    <PackageCheck className="size-3" /> {receive.isPending ? "Confirmando…" : "Chegou!"}
+                  </Button>
+                )}
                 {showStages && (
                   <div className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/40" onClick={() => setShowStages(false)}>
                     <div
@@ -244,7 +268,7 @@ export function CollectionItem({ item, userId, eraName, highlightUrgency = false
               </div>
             );
           })()}
-          {(update.isError || remove.isError) && (
+          {(update.isError || receive.isError || remove.isError) && (
             <p role="alert" className="mt-1 text-xs text-destructive">
               Não foi possível atualizar. Tente novamente.
             </p>

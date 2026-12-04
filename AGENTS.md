@@ -23,8 +23,8 @@
 - Parse legacy slash origins and canonical ` :: ` origins in the shared community helper, writing only the canonical form. Why: existing users need no recataloging.
 - Home-screen installation uses a manifest and static icons only, with no app-shell service worker. Why: installation does not require offline caching and previews must stay fresh.
 - Keep app-wide navigation in the authenticated layout with distinct home, collection, wishlist and profile routes; shared collection components preserve one set of mutations.
-- Derive transport estimates only from active financial stages in a pure helper; do not store a manual shipping status or claim payment confirms physical delivery.
+- Derive transport estimates from active financial stages plus the owner-scoped `received_at` receipt confirmation in a pure helper; final shipping paid means “A caminho”, and only the “Chegou!” mutation may produce “Em casa”. Why: paying a GOM does not confirm physical delivery.
 - Store normalized wishlist marker coordinates and status in owner-scoped rows referencing a private template; RLS checks both marker ownership and template ownership.
 - PIN changes must verify the current credential before updating the password, retain the existing username credential convention, and clear PIN fields after success.
 - Keep the ENHYPEN catalog in a browser-safe data module consumed by the shared collection preset helpers; this keeps form choices and binder categorization consistent without creating user rows automatically.
-- Render the per-era binder as nine-pocket sheets using existing private scan URLs and reuse CollectionItem in its details dialog; this preserves ordering, payment rules and editing mutations across both views. Persist the view preference per user only after hydration to avoid SSR mismatches.
+- Render the per-era binder as physical 2×2 four-pocket sheets using existing private scan URLs and reuse CollectionItem in its details dialog; this preserves ordering, payment rules and editing mutations across both views. Persist the view preference per user only after hydration to avoid SSR mismatches.
