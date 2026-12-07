@@ -77,6 +77,16 @@
   --border: oklch(0.89 0.02 90);
   --input: oklch(0.89 0.02 90);
   --ring: oklch(0.45 0.1 2);
+  --binder-burgundy: #5c2135;
+  --binder-charcoal: #303234;
+  --binder-lavender: #c7b9de;
+  --binder-sky: #a6cedb;
+  --binder-butter: #eddda2;
+  --binder-sage: #b6c9b0;
+  --binder-light-ink: #faf7ee;
+  --binder-dark-ink: #303234;
+  --binder-shadow: 0 8px 20px oklch(0.26 0.03 60 / 15%), inset -4px 0 0 oklch(1 0 0 / 12%);
+  --binder-spine-shadow: inset -3px 0 6px oklch(0 0 0 / 15%);
 }
 
 .dark {
@@ -116,3 +126,22 @@
 }
 
 @media (prefers-reduced-motion: reduce) { .animate-ping { animation: none; } }
+
+.binder-cover, .binder-swatch {
+  --cover-color: var(--binder-burgundy);
+  --cover-ink: var(--binder-light-ink);
+  background-color: var(--cover-color);
+  color: var(--cover-ink);
+  border-color: var(--cover-ink);
+}
+.binder-cover:hover, .binder-swatch:hover { background-color: var(--cover-color); color: var(--cover-ink); }
+[data-color="charcoal"] { --cover-color: var(--binder-charcoal); }
+[data-color="lavender"] { --cover-color: var(--binder-lavender); --cover-ink: var(--binder-dark-ink); }
+[data-color="sky"] { --cover-color: var(--binder-sky); --cover-ink: var(--binder-dark-ink); }
+[data-color="butter"] { --cover-color: var(--binder-butter); --cover-ink: var(--binder-dark-ink); }
+[data-color="sage"] { --cover-color: var(--binder-sage); --cover-ink: var(--binder-dark-ink); }
+.binder-cover { box-shadow: var(--binder-shadow); }
+.binder-spine { border-color: var(--cover-ink); box-shadow: var(--binder-spine-shadow); opacity: 0.35; }
+.binder-sheet { animation: binder-turn 220ms ease-out; transform-origin: left center; }
+@keyframes binder-turn { from { opacity: 0.65; transform: perspective(1200px) rotateY(-8deg); } to { opacity: 1; transform: perspective(1200px) rotateY(0); } }
+@media (prefers-reduced-motion: reduce) { .binder-sheet { animation: none; } }

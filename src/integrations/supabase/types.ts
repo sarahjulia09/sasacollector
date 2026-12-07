@@ -49,6 +49,9 @@ export type Database = {
       }
       collection_groups: {
         Row: {
+          binder_color: string
+          binder_name: string | null
+          binder_order: string[] | null
           cover_url: string | null
           created_at: string
           id: string
@@ -58,6 +61,9 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          binder_color?: string
+          binder_name?: string | null
+          binder_order?: string[] | null
           cover_url?: string | null
           created_at?: string
           id?: string
@@ -66,6 +72,9 @@ export type Database = {
           user_id: string
         }
         Update: {
+          binder_color?: string
+          binder_name?: string | null
+          binder_order?: string[] | null
           cover_url?: string | null
           created_at?: string
           id?: string

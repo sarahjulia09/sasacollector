@@ -307,6 +307,12 @@ function GroupPage() {
     })
     .filter((c) => c.sections.length > 0);
 
+  // Binder chronology is independent of payment urgency in the list view.
+  const binderItems = [...sections]
+    .sort((a, b) => getEventDate(b.name).localeCompare(getEventDate(a.name)) || a.name.localeCompare(b.name))
+    .flatMap((section) => [...section.items].sort((a, b) => a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id)));
+  const eraNames = Object.fromEntries(eras.map((era) => [era.id, era.name]));
+
   return (
     <div className="min-h-screen bg-background">
       <main className="mx-auto max-w-4xl px-4 pb-28 pt-8 sm:px-8 sm:pt-12">
@@ -402,19 +408,19 @@ function GroupPage() {
               <WishlistTab userId={user.id} groupId={group.id} />
             ) : tab === "comunidades" ? (
               <CommunitiesTab items={groupItems} eras={eras} userId={user.id} />
-            ) : categorizedSections.length ? (
+            ) : categorizedSections.length || view === "binder" ? (
               <div className="space-y-10 pt-8">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div role="group" aria-label="Visualização da coleção" className="inline-flex gap-1 rounded-md border border-border p-1">
                     <Button size="sm" variant={view === "list" ? "default" : "ghost"} aria-pressed={view === "list"} onClick={() => changeView("list")}><List /> Lista</Button>
                     <Button size="sm" variant={view === "binder" ? "default" : "ghost"} aria-pressed={view === "binder"} onClick={() => changeView("binder")}><Grid2X2 /> Fichário</Button>
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                  {view === "list" && <div className="flex flex-wrap gap-2">
                     <Button variant="link" size="sm" className="px-0" onClick={() => setOpenMap(Object.fromEntries(sections.map((x) => [x.id, true])))}>Expandir todas</Button>
                     <Button variant="link" size="sm" className="px-0" onClick={() => setOpenMap(Object.fromEntries(sections.map((x) => [x.id, false])))}>Recolher todas</Button>
-                  </div>
+                  </div>}
                 </div>
-                {categorizedSections.map((cat) => (
+                {view === "binder" ? <CollectionBinder key={group.id} items={binderItems} userId={user.id} group={group} eraNames={eraNames} /> : categorizedSections.map((cat) => (
                   <div key={cat.key} className="space-y-8">
                     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b-2 border-primary/30 pb-2.5 sm:flex sm:flex-wrap sm:justify-between">
                       <div className="flex min-w-0 items-center gap-2.5">
@@ -483,9 +489,7 @@ function GroupPage() {
                           </div>
                           {isOpen(section) && (
                             <div className="border-t border-border">
-                              {view === "binder" ? (
-                                <CollectionBinder items={section.items} userId={user.id} eraName={section.name} />
-                              ) : section.items.map((i) => (
+                              {section.items.map((i) => (
                                 <CollectionItem key={i.id} item={i} userId={user.id} />
                               ))}
                             </div>

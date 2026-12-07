@@ -1,0 +1,2 @@
+ALTER TABLE public.collection_groups ADD COLUMN binder_name text, ADD COLUMN binder_color text NOT NULL DEFAULT 'burgundy', ADD COLUMN binder_order uuid[];
+COMMENT ON COLUMN public.collection_groups.binder_order IS 'Owner-defined photocard order; null uses the default era order.';

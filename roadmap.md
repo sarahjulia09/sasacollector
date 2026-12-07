@@ -15,3 +15,6 @@
 - [x] Transformar o fichário em folhas físicas 2×2, com quatro bolsos e furinhos de argola.
 - [x] Manter o card “A caminho” após o frete final e confirmar “Em casa” pelo botão “Chegou!”.
 - [x] Validar o fichário 2×2 e o recebimento no celular e tablet com a conta de teste.
+- [ ] Unificar o fichário do grupo em folhas contínuas, com capa e navegação.
+- [ ] Salvar nome, cor e reorganização dos cards, mantendo eras como padrão.
+- [ ] Validar personalização e folhas no celular e tablet.
