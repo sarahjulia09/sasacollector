@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DndContext, KeyboardSensor, PointerSensor, TouchSensor, closestCenter, useSensor, useSensors } from "@dnd-kit/core";
+import { DndContext, KeyboardSensor, MouseSensor, TouchSensor, closestCenter, useSensor, useSensors } from "@dnd-kit/core";
 import { SortableContext, sortableKeyboardCoordinates, useSortable, rectSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { ArrowLeft, ArrowRight, GripVertical, ImageIcon, RotateCcw, Save } from "lucide-react";
@@ -30,11 +30,11 @@ function SortableCard({ item, index, count, move }: { item: Item; index: number;
   );
 }
 
-export function BinderOrganizer({ items, baseline, saving, onSave, onClose }: { items: Item[]; baseline: Item[]; saving: boolean; onSave: (order: string[] | null) => void; onClose: () => void }) {
+export function BinderOrganizer({ items, baseline, customized, saving, failed, onSave, onClose }: { items: Item[]; baseline: Item[]; customized: boolean; saving: boolean; failed: boolean; onSave: (order: string[] | null) => void; onClose: () => void }) {
   const [draft, setDraft] = useState(items);
-  const [automatic, setAutomatic] = useState(false);
+  const [automatic, setAutomatic] = useState(!customized);
   const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
+    useSensor(MouseSensor, { activationConstraint: { distance: 8 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 180, tolerance: 6 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
@@ -60,6 +60,7 @@ export function BinderOrganizer({ items, baseline, saving, onSave, onClose }: { 
               </SortableContext>
             </DndContext>
           </div>
+          {failed && <p role="alert" className="mt-3 text-sm text-destructive">Não foi possível salvar a ordem. Tente novamente.</p>}
           <Button className="mt-4 shrink-0" disabled={saving} onClick={() => onSave(automatic ? null : draft.map((item) => item.id))}><Save /> {saving ? "Salvando…" : "Salvar ordem"}</Button>
         </div>
       </DialogContent>

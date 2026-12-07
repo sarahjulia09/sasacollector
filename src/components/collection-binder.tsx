@@ -129,9 +129,9 @@ export function CollectionBinder({ items: baseline, userId, group, eraNames }: {
         </nav>
         {save.isError && <p role="alert" className="mt-3 text-sm text-destructive">Não foi possível salvar. Tente novamente.</p>}
       </div>
-      {organizing && <BinderOrganizer items={items} baseline={baseline} saving={save.isPending} onClose={() => setOrganizing(false)} onSave={(order) => save.mutate({ binder_order: order })} />}
+      {organizing && <BinderOrganizer items={items} baseline={baseline} customized={group.binder_order !== null} saving={save.isPending} failed={save.isError} onClose={() => setOrganizing(false)} onSave={(order) => save.mutate({ binder_order: order })} />}
       <Dialog open={editingCover} onOpenChange={(open) => { if (!save.isPending) setEditingCover(open); }}>
-        <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-md">
+        <DialogContent className="w-[calc(100%_-_2rem)] max-w-md rounded-md">
           <DialogTitle className="font-display text-xl">Capa do fichário</DialogTitle>
           <DialogDescription>{group.name}</DialogDescription>
           <form onSubmit={(event) => { event.preventDefault(); save.mutate({ binder_name: name.trim() || group.name, binder_color: color }); }} className="space-y-5">
