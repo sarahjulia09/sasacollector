@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { ImageCropper } from "@/components/image-cropper";
 import { SKZOO, uploadMedia, useMediaUrl, useProfile } from "@/lib/media";
+import { ChristmasHat } from "@/components/christmas-decoration";
 
 export function AvatarImage({
   value,
@@ -18,9 +19,10 @@ export function AvatarImage({
   const mascot = value?.startsWith("skzoo:") ? SKZOO.find((m) => `skzoo:${m.id}` === value) : null;
   return (
     <span
-      className="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-primary bg-card"
+      className="relative inline-flex shrink-0 items-center justify-center"
       style={{ width: size, height: size, fontSize: size * 0.55 }}
     >
+      <span className="inline-flex size-full items-center justify-center overflow-hidden rounded-full border-2 border-primary bg-card">
       {isUpload && url.data ? (
         <img src={url.data} alt="" className="size-full object-cover" />
       ) : mascot ? (
@@ -28,6 +30,8 @@ export function AvatarImage({
       ) : (
         <span aria-hidden>🐺</span>
       )}
+      </span>
+      <ChristmasHat />
     </span>
   );
 }
@@ -96,7 +100,7 @@ export function ProfileAvatarButton({ userId, username }: { userId: string; user
                   onClick={() => save.mutate(`skzoo:${m.id}`)}
                   className={`flex flex-col items-center gap-1 rounded-md border p-2 text-xs hover:border-primary ${current === `skzoo:${m.id}` ? "border-primary bg-secondary" : "border-border"}`}
                 >
-                  <img src={m.image} alt="" className="size-14 rounded-full object-cover" />
+                  <AvatarImage value={`skzoo:${m.id}`} size={56} />
                   <span className="font-medium">{m.name}</span>
                 </button>
               ))}

@@ -21,3 +21,4 @@
 - [x] Adicionar limite mensal por conta e mês, com edição e desativação.
 - [x] Integrar seleção de mês, resumo e extrato mensal no topo da Home.
 - [x] Validar cálculos e fluxo com a conta binnie, restaurando alterações de teste.
+- [ ] Adicionar festão, neve suave e gorrinhos natalinos nas páginas, avatares e ícone do app; verificar no celular e tablet.

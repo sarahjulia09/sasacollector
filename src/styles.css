@@ -87,6 +87,11 @@
   --binder-dark-ink: #303234;
   --binder-shadow: 0 8px 20px oklch(0.26 0.03 60 / 15%), inset -4px 0 0 oklch(1 0 0 / 12%);
   --binder-spine-shadow: inset -3px 0 6px oklch(0 0 0 / 15%);
+  --christmas-pine: #24523c;
+  --christmas-pine-light: #3f7753;
+  --christmas-red: #b73542;
+  --christmas-gold: #d3ae55;
+  --christmas-fur: #fffaf1;
 }
 
 .dark {
@@ -154,3 +159,19 @@
 .monthly-committed::-moz-progress-bar { background: var(--warning); }
 .monthly-paid::-moz-progress-bar { background: var(--primary); }
 .monthly-exceeded::-moz-progress-bar { background: var(--destructive); }
+
+.christmas-pages { padding-top: 62px; }
+.christmas-garland { position: absolute; inset: 0 0 auto; height: 70px; overflow: hidden; display: flex; justify-content: center; pointer-events: none; z-index: 20; }
+.christmas-garland-piece { flex: 0 0 220px; height: 70px; }
+.christmas-pine { color: var(--christmas-pine); }
+.christmas-pine-light { color: var(--christmas-pine-light); }
+.christmas-red { fill: var(--christmas-red); color: var(--christmas-red); }
+.christmas-gold { fill: var(--christmas-gold); color: var(--christmas-gold); }
+.christmas-fur { fill: var(--christmas-fur); color: var(--christmas-fur); }
+.christmas-hat { position: absolute; width: 62%; height: 62%; right: -15%; top: -20%; transform: rotate(17deg); pointer-events: none; overflow: visible; }
+.christmas-ornament { transform-origin: center top; animation: christmas-sway 6s ease-in-out infinite alternate; }
+.christmas-snow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 10; }
+.christmas-snow span { position: absolute; top: -30px; color: var(--christmas-pine-light); opacity: 0; font-size: 12px; animation: christmas-fall linear infinite; }
+@keyframes christmas-sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+@keyframes christmas-fall { 5% { opacity: 0.16; } 90% { opacity: 0.16; } to { transform: translate(24px, 105vh) rotate(110deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .christmas-ornament { animation: none; } .christmas-snow { display: none; } }
