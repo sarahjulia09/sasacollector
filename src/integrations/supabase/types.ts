@@ -199,6 +199,25 @@ export type Database = {
           },
         ]
       }
+      monthly_spending_limits: {
+        Row: {
+          amount: number
+          month: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          month: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          month?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null

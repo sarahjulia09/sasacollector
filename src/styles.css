@@ -145,3 +145,12 @@
 .binder-sheet { animation: binder-turn 220ms ease-out; transform-origin: left center; }
 @keyframes binder-turn { from { opacity: 0.65; transform: perspective(1200px) rotateY(-8deg); } to { opacity: 1; transform: perspective(1200px) rotateY(0); } }
 @media (prefers-reduced-motion: reduce) { .binder-sheet { animation: none; } }
+
+.monthly-progress { appearance: none; border: 0; background: transparent; }
+.monthly-progress::-webkit-progress-bar { background: transparent; }
+.monthly-committed::-webkit-progress-value { background: var(--warning); }
+.monthly-paid::-webkit-progress-value { background: var(--primary); }
+.monthly-exceeded::-webkit-progress-value { background: var(--destructive); }
+.monthly-committed::-moz-progress-bar { background: var(--warning); }
+.monthly-paid::-moz-progress-bar { background: var(--primary); }
+.monthly-exceeded::-moz-progress-bar { background: var(--destructive); }

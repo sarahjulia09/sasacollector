@@ -5,22 +5,23 @@ import { Button } from "@/components/ui/button";
 import { CollectionForm } from "@/components/collection-form";
 import { CoverImage } from "@/components/group-cover";
 import { useCollection } from "@/lib/collection";
-import { dueLabel, formatBRL } from "@/lib/parse-expense";
 import { PendingMural } from "@/components/pending-mural";
-import { pendingCost, pendingPayments, parseStages, totalCost } from "@/lib/payment-stages";
+import { MonthlySpending } from "@/components/monthly-spending";
+import { monthlyLimitsOptions } from "@/lib/monthly-limits";
 
 export const Route = createFileRoute("/_authenticated/app")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(monthlyLimitsOptions(context.user.id)),
   head: () => ({
     meta: [
-      { title: "Meus binders — sasa collector" },
+      { title: "Gastos e binders — sasa collector" },
       {
         name: "description",
-        content: "Acompanhe seus gastos e organize photocards e merchs por grupo.",
+        content: "Seu limite mensal, histórico de gastos e pendências da coleção em um só lugar.",
       },
-      { property: "og:title", content: "Meus binders — sasa collector" },
+      { property: "og:title", content: "Gastos e binders — sasa collector" },
       {
         property: "og:description",
-        content: "Acompanhe seus gastos e organize photocards e merchs por grupo.",
+        content: "Seu limite mensal, histórico de gastos e pendências da coleção em um só lugar.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -38,29 +39,6 @@ function Dashboard() {
   const groupsWithItems = (data?.groups ?? []).filter((group) =>
     items.some((item) => item.group_id === group.id),
   );
-  const pending = items.filter((i) => !i.paid);
-  const metrics = [
-    {
-      label: "Total pendente",
-      amount: pending.reduce((n, i) => n + pendingCost(i.amount, i.item_paid, parseStages(i.stages)), 0),
-      tone: "text-primary",
-    },
-    {
-      label: "Atrasados",
-      amount: pending.flatMap(pendingPayments)
-        .filter((i) => dueLabel(i.due_date).tone === "overdue")
-        .reduce((n, i) => n + i.amount, 0),
-      tone: "text-destructive",
-    },
-    {
-      label: "Próximos 7 dias",
-      amount: pending.flatMap(pendingPayments)
-        .filter((i) => dueLabel(i.due_date).tone === "soon")
-        .reduce((n, i) => n + i.amount, 0),
-      tone: "text-foreground",
-    },
-    { label: "Total", amount: items.reduce((n, i) => n + totalCost(i.amount, parseStages(i.stages)), 0), tone: "text-primary" },
-  ];
 
   return (
     <div className="min-h-screen bg-background">
@@ -80,30 +58,7 @@ function Dashboard() {
           <Button onClick={() => setAdding(true)}><Plus /> Novo item</Button>
         </header>
 
-        <section className="pt-5" aria-label="Resumo financeiro">
-          <div className="mb-3 flex items-baseline justify-between">
-            <h2 className="font-display text-xl font-semibold">Visão geral</h2>
-            <span className="text-xs text-muted-foreground">
-              {pending.length} pendente{pending.length === 1 ? "" : "s"}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
-            {metrics.map((m) => (
-              <div
-                key={m.label}
-                className="min-w-0 rounded-md border border-border bg-card p-2.5 sm:p-3"
-              >
-                <p className="text-xs text-muted-foreground">{m.label}</p>
-                <p
-                  className={`mt-2 break-words font-display text-lg font-semibold sm:text-xl ${m.tone}`}
-                >
-                  {formatBRL(m.amount)}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <MonthlySpending userId={user.id} items={items} loading={query.isLoading} failed={query.isError} />
 
         <section className="pt-6">
           <div className="mb-3 flex items-center justify-between">

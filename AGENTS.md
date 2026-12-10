@@ -11,6 +11,8 @@
 
 ## Architecture decisions
 
+- Store spending limits per owner and calendar month; compute history from each item's or active charge's due date, showing current paid status rather than claiming actual payment dates. Keep urgency global while browsing months. Why: legacy payments have no payment timestamps, and browsing history must not hide today's deadlines.
+
 - Multi-user app behind the `_authenticated` route gate. Login is username + 4-digit PIN: derive the deterministic synthetic email `<normalized-username>@app.local`, build the auth credential as `sasa::<username>::<pin>::collector` (never send the raw PIN as password), keep the username unique in `public.profiles`, and display it from `user.user_metadata.username`. `public.expenses` is RLS-scoped to `auth.uid() = user_id`; every insert must set `user_id` from the session user. Never add a public/anon policy on `expenses` or `profiles`, and keep all access through the browser Supabase client.
 
 - Keep collection groups and eras as user-owned tables, with expense references constrained to the same user and group; use the browser client under the authenticated gate so RLS protects all collection reads and writes.
